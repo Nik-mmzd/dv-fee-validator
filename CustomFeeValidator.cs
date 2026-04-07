@@ -1,4 +1,5 @@
-﻿using DV.ServicePenalty;
+﻿using DV.ThingTypes;
+using DV.ServicePenalty;
 using HarmonyLib;
 using System;
 using System.Collections.Generic;
@@ -59,10 +60,9 @@ namespace DvMod.CustomFeeValidator
                 mod.Logger.Log(message);
         }
 
-        static List<ResourceType> nonConsumableTypes = new List<ResourceType>(
-            Enumerable.Except(
-                (IList<ResourceType>)Enum.GetValues(typeof(ResourceType)),
-                ResourceTypes.consumableResources));
+        static ResourceType[] NonComsumableTypes = ((ResourceType[]) Enum.GetValues(typeof(ResourceType)))
+            .Except(ResourceTypes.ConsumableResources)
+            .ToArray();
 
         public static float GetTotalDebtForJobPurposes(DisplayableDebt debt)
         {
@@ -87,7 +87,7 @@ namespace DvMod.CustomFeeValidator
                 var locoInTrainset = PlayerManager.LastLoco?.trainset?.cars?.Find(car => car.ID == debt.ID);
                 if (locoInTrainset != null)
                 {
-                    float fees = debt.GetTotalPriceOfResources(nonConsumableTypes);
+                    float fees = debt.GetTotalPriceOfResources(NonComsumableTypes);
                     DebugLog($"Locomotive {locoInTrainset.ID} is in player's last trainset. Fees without consumables = {fees}.");
                     return fees;
                 }
