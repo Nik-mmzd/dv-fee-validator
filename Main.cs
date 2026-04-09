@@ -19,6 +19,8 @@ namespace DerailValleyFeeValidator
         
         public static bool Load(UnityModManager.ModEntry modEntry)
         {
+            _mod = modEntry;
+            
             try { _settings = UnityModManager.ModSettings.Load<Settings>(modEntry); }
             catch (Exception e) {
                 _mod.Logger.LogException("Error loading saved settings", e);
@@ -30,8 +32,7 @@ namespace DerailValleyFeeValidator
             harmony.PatchAll();
             
             DebugLog("Harmony Patches applied");
-
-            _mod = modEntry;
+            
             modEntry.OnGUI = OnGui;
             modEntry.OnSaveGUI = OnSaveGui;
             modEntry.OnToggle = OnToggle;
@@ -150,7 +151,7 @@ namespace DerailValleyFeeValidator
         [Draw("Ignore all fees", Tooltip = "Ignores all loco fees completely, not only the consumable ones")]
         public bool IgnoreAllFees = false;
         
-        [Draw(Label = "Fee Validation Type", Type = DrawType.ToggleGroup, Vertical = true)]
+        [Draw(Label = "Fee Validation Type", Type = DrawType.ToggleGroup, Vertical = true, Tooltip = "LastLoco ignores consumable fees for all locomotives from latest entered trainset.\nExistingLocos - for all non-despawned locomotives.")]
         public FeeValidationType SelectedValidationType = FeeValidationType.LastLoco;
 
         public override void Save(UnityModManager.ModEntry entry)
