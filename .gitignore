@@ -1,5 +1,13 @@
-/.vs/
 /bin/
 /obj/
-/dv
 /*.zip
+
+# IDE stuff and so on
+*.rsuser
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+.vs/
+.idea/
+Generated\ Files/

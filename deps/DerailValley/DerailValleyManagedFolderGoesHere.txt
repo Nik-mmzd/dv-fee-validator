@@ -1,0 +1,4 @@
+Symlink here STEAM_INSTALL_LOCATION\steamapps\common\Derail Valley\DerailValley_Data\Managed folder, e.g.
+PowerShell: New-Item -ItemType SymbolicLink -Path "Managed" -Target "C:\Steam\steamapps\common\Derail Valley\DerailValley_Data\Managed\"
+CMD: mklink /D "Managed" "C:\Steam\steamapps\common\Derail Valley\DerailValley_Data\Managed\"
+Don't forget to install Unity Mod Manager: https://www.nexusmods.com/site/mods/21

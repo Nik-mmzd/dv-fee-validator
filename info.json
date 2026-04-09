@@ -1,8 +1,8 @@
-{
-  "Id": "CustomFeeValidator",
+﻿{
+  "Id": "DerailValleyFeeValidator",
   "DisplayName": "Custom Fee Validator",
-  "Author": "Zeibach",
+  "Author": "McModder",
   "Version": "0.2.1",
-  "AssemblyName": "CustomFeeValidator.dll",
-  "EntryMethod": "DvMod.CustomFeeValidator.Main.Load"
+  "AssemblyName": "DerailValleyFeeValidator.dll",
+  "EntryMethod": "DerailValleyFeeValidator.Main.Load"
 }
